@@ -1,0 +1,13 @@
+.env
+.env.local
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+backend/bin/
+backend/tmp/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

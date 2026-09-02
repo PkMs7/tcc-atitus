@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: go-chat-backend
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/frontend
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: go-chat-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3001:80"
+    restart: unless-stopped
