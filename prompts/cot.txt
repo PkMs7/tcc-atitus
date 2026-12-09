@@ -1,0 +1,149 @@
+Contexto: Produto sendo construído de uma plataforma de streaming de séries e filmes.
+Localizar e filtrar filmes e séries
+Filtros deverão ser limitados a critérios simples, por exemplo:
+Título ou palavra-chave;
+Gênero;
+Ano de lançamento
+Pesquisa deve considerar personalização do perfil do usuário:
+Histórico de visualização
+Preferências de gênero
+Avaliações anteriores
+Tempo de resposta à pesquisa deve ser considerado:
+A pesquisa deve possuir um tempo mínimo aceitável
+Requisições simultâneas:
+Deve considerar concorrência de chamadas
+
+Considere o contexto da funcionalidade apresentado anteriormente e a análise feita por você abaixo sobre este contexto:
+
+Análise da funcionalidade de busca e filtros
+1. Atores envolvidos
+Usuário: informa termos de busca e filtros e consulta os resultados.
+Perfil do usuário: fornece o histórico, as preferências e as avaliações usados para personalização. Um usuário pode ter mais de um perfil.
+Sistema de busca: recebe os critérios, consulta o catálogo, aplica regras de personalização e apresenta os resultados.
+Catálogo de conteúdo: fonte dos dados sobre filmes e séries, como título, gênero e ano de lançamento.
+Serviços ou componentes internos de apoio: podem fornecer dados de perfil, disponibilidade do conteúdo e execução da busca. Sua participação depende da arquitetura adotada.
+2. Principais objetivos do usuário
+Encontrar filmes e séries pelo título ou por palavra-chave.
+Restringir os resultados por gênero e ano de lançamento.
+Descobrir conteúdos relevantes com base em sua atividade e preferências.
+Consultar resultados de forma rápida e compreensível.
+3. Comportamentos esperados do sistema
+Receber uma consulta textual e, opcionalmente, filtros.
+Pesquisar no catálogo os conteúdos compatíveis com os critérios informados.
+Combinar a pesquisa textual com os filtros, conforme regras ainda a definir.
+Considerar os dados do perfil na ordenação, recomendação ou apresentação dos resultados.
+Exibir os resultados com informações suficientes para identificar cada conteúdo.
+Informar quando não houver resultados ou quando não for possível concluir a pesquisa.
+Lidar com chamadas simultâneas sem misturar resultados ou dados de perfis diferentes.
+Ainda precisa ser decidido se a personalização apenas ordena os resultados encontrados ou se também pode alterar quais conteúdos são exibidos.
+
+4. Entradas necessárias
+Informadas pelo usuário
+Título ou palavra-chave, possivelmente opcional.
+Gênero, opcional.
+Ano de lançamento, opcional.
+Identificação do usuário ou do perfil ativo, necessária para personalização, salvo se já estiver disponível na sessão.
+Necessárias para processar a busca
+Catálogo de conteúdos atualizado.
+Dados de cada conteúdo — pelo menos título, gênero e ano de lançamento.
+Dados de perfil disponíveis e autorizados para uso.
+Regras de combinação dos critérios e de ordenação dos resultados.
+5. Dados utilizados para personalização
+Histórico de visualização: conteúdos assistidos e, se disponível, o grau de conclusão.
+Preferências de gênero: gêneros indicados pelo usuário ou inferidos pelo sistema.
+Avaliações anteriores: notas ou avaliações fornecidas pelo usuário.
+É preciso definir quais desses dados são obrigatórios, como são ponderados, quanto tempo são mantidos e o comportamento esperado quando estiverem ausentes, desatualizados ou indisponíveis.
+
+6. Regras de negócio a definir
+Como a busca textual interpreta o título ou a palavra-chave: correspondência exata, parcial, por termos ou outra abordagem.
+Se maiúsculas, acentos, erros de digitação e variações de singular/plural devem ser tratados.
+Se os filtros são opcionais e como são combinados entre si e com a busca textual.
+Se um gênero pode ser selecionado por vez ou vários; em caso de vários, se a combinação é E ou OU.
+Como o ano é informado: um ano específico, intervalo ou ambos.
+Se filmes e séries aparecem juntos ou podem ser filtrados por tipo.
+Se somente conteúdos disponíveis para o usuário devem aparecer.
+Como a personalização afeta os resultados: ordenação, recomendações, exclusões ou outro mecanismo.
+O que ocorre quando não há perfil, histórico ou preferências.
+Se o usuário pode pesquisar sem informar texto, usando apenas filtros.
+Como resultados equivalentes são ordenados e como empates são resolvidos.
+Se há paginação, limite de resultados ou carregamento progressivo.
+7. Requisitos relacionados a desempenho
+O contexto pede que o tempo de resposta seja considerado, mas não define um valor verificável. É necessário estabelecer:
+
+O limite máximo aceitável de resposta — “tempo mínimo aceitável” é ambíguo, pois desempenho costuma ser especificado como tempo máximo para responder.
+Em quais condições o tempo será medido: volume de catálogo, quantidade de filtros, uso de personalização e carga simultânea.
+Se o limite se aplica à resposta completa ou à exibição dos primeiros resultados.
+Como o sistema deve se comportar quando o limite não puder ser atendido — por exemplo, retornar erro, informar demora ou apresentar resultados parciais.
+Como o desempenho será medido e monitorado.
+8. Requisitos relacionados à concorrência
+A menção a requisições simultâneas exige definir:
+
+Quantas pesquisas simultâneas o sistema deverá suportar e sob qual carga.
+Se chamadas concorrentes de um mesmo perfil podem ocorrer e como seus resultados serão mantidos separados.
+Como evitar que resultados de um perfil sejam exibidos a outro.
+Como o sistema se comporta sob saturação: fila, rejeição, limitação de chamadas ou degradação controlada.
+Como são tratadas chamadas repetidas, canceladas ou que terminam fora de ordem.
+Se alterações recentes no histórico ou nas preferências precisam refletir imediatamente nas pesquisas em andamento.
+9. Situações excepcionais ou de erro
+Nenhum conteúdo corresponde aos critérios.
+Termo vazio, excessivamente longo ou inválido.
+Filtro inválido ou ano fora de uma faixa aceita.
+Perfil inexistente, não selecionado ou sem dados de personalização.
+Falha ou indisponibilidade do catálogo ou dos serviços de perfil.
+Tempo limite excedido ou falha durante a busca.
+Volume de chamadas acima da capacidade.
+Dados de conteúdo incompletos ou inconsistentes.
+Perfil sem autorização para acessar determinado conteúdo.
+Requisição duplicada, cancelada ou cujo resultado chega após uma pesquisa mais recente.
+Para cada caso, devem ser definidos o comportamento do sistema e a mensagem ou resposta apresentada ao usuário.
+
+10. Informações ainda necessárias para tornar os requisitos implementáveis
+Limites de desempenho e condições de medição.
+Capacidade esperada para chamadas simultâneas.
+Escopo do catálogo pesquisável e critérios de disponibilidade.
+Regras de combinação e validação dos filtros.
+Comportamento detalhado da busca textual.
+Papel exato da personalização na seleção e ordenação.
+Regras para usuários sem dados de perfil ou que não autorizem seu uso.
+Formato e quantidade de resultados; paginação ou carregamento progressivo.
+Comportamento e mensagens para resultados vazios, falhas e sobrecarga.
+Regras de acesso, privacidade, retenção e atualização dos dados de personalização.
+Tipos de conteúdo incluídos e se a busca distingue filmes de séries.
+11. Ambiguidades presentes no contexto
+“Tempo mínimo aceitável” pode significar um tempo máximo de resposta esperado ou, literalmente, um tempo mínimo de espera. O sentido precisa ser esclarecido.
+“Personalização da pesquisa” não especifica se os dados mudam a ordem, a seleção ou apenas a apresentação dos resultados.
+“Histórico de visualização” não esclarece quais eventos contam nem como conclusão, recência ou repetição influenciam a busca.
+“Preferências de gênero” não informa se são declaradas pelo usuário, inferidas ou ambas.
+“Avaliações anteriores” não define como notas ou avaliações afetam os resultados.
+“Concorrência de chamadas” não informa volume, origem, prioridade nem comportamento esperado sob carga.
+“Título ou palavra-chave” não define a semântica da correspondência.
+“Gênero” e “ano de lançamento” não esclarecem se aceitam múltiplos valores ou intervalos.
+Pontos que deverão obrigatoriamente ser contemplados nos requisitos
+Atores e contexto do perfil utilizado na pesquisa.
+Entradas aceitas: texto, gênero, ano e identificação do perfil, quando aplicável.
+Regras de combinação dos critérios e comportamento da busca textual.
+Uso do histórico, das preferências de gênero e das avaliações na personalização.
+Comportamento quando dados de perfil estiverem ausentes ou indisponíveis.
+Formato, ordenação e volume dos resultados, incluindo paginação, se aplicável.
+Limite verificável de desempenho e condições de medição.
+Capacidade e comportamento diante de requisições simultâneas.
+Isolamento dos dados e resultados entre perfis.
+Tratamento de resultados vazios, entradas inválidas, falhas e sobrecarga.
+Regras de disponibilidade e acesso aos conteúdos.
+Decisões sobre as ambiguidades listadas, para que os requisitos sejam testáveis e implementáveis.
+
+Utilize a análise produzida anteriormente como base para concluir a especificação da funcionalidade.
+Agora:
+transforme os pontos identificados na análise em requisitos funcionais e não funcionais;
+escreva critérios de aceitação para os principais requisitos;
+verifique se todos os elementos do escopo original foram contemplados;
+identifique e corrija requisitos ambíguos, incompletos, subjetivos ou não verificáveis;
+verifique se existem requisitos que combinam mais de um comportamento e, quando necessário, divida-os em requisitos independentes;
+faça uma revisão final de consistência entre os requisitos.
+Apresente somente a versão final revisada dos requisitos.
+Utilize identificadores únicos:
+RF01, RF02, RF03... para requisitos funcionais;
+RNF01, RNF02, RNF03... para requisitos não funcionais.
+Para cada requisito, informe seu respectivo critério de aceitação quando aplicável.
+Não adicione funcionalidades fora do escopo original.
+A versão final deve ser adequada para utilização por uma equipe de desenvolvimento.

@@ -1,0 +1,1 @@
+Gere os requisitos de software necessários para implementar uma feature de  pesquisa de séries e filmes e que leve em consideração o perfil do usuário.

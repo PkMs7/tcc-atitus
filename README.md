@@ -1,50 +1,46 @@
-# go-chat-connect-models-ai
+# Avaliação de estratégias de Engenharia de Prompt na qualidade percebida de requisitos de software
 
-Monólito simples para conversar com modelos de IA e medir traces no [Langfuse](https://langfuse.com).
+Materiais suplementares do Trabalho de Conclusão de Curso de Patrick Marques — Ciência da Computação, Atitus Educação, 2026.
 
-- **Backend:** Go (OpenAI / ChatGPT, Gemini, Claude)
-- **Frontend:** HTML/CSS/JS servido pelo próprio Go
-- **Observabilidade:** envio de traces e generations para o Langfuse (latência, tokens, modelo)
+## Objetivo
 
-## Setup
+Investigar a qualidade percebida de requisitos de software gerados por IA generativa mediante três estratégias de engenharia de prompt: Zero-Shot, Few-Shot e Chain-of-Thought (CoT). O cenário simulado consiste na pesquisa e filtragem de filmes e séries em uma plataforma de streaming, considerando o perfil do usuário. Não foi implementada a funcionalidade de streaming.
 
-1. Copie as variáveis de ambiente:
+## Aplicação de chat
 
-```powershell
-Copy-Item .env.example .env
+A aplicação foi desenvolvida para centralizar a comunicação com modelos de IA e registrar métricas de execução. A documentação técnica histórica descreve um backend em Go, frontend HTML/CSS/JavaScript e execução em Docker, com suporte a múltiplos provedores. No experimento foi utilizado exclusivamente o modelo identificado nos registros como `gpt-6-luna`, do provedor OpenAI, mantendo o modelo constante entre as condições.
+
+O pesquisador envia o prompt pelo chat; o backend encaminha a solicitação à API do provedor, recebe a resposta e a disponibiliza na interface. Os registros de geração no Langfuse contêm entrada, saída, modelo, provedor, tokens e latência. Os arquivos exportados em formato OTLP foram utilizados na análise. O custo foi estimado a partir dos tokens e dos preços adotados no artigo, não correspondendo necessariamente à cobrança efetiva.
+
+```mermaid
+flowchart LR
+    A[Pesquisador] --> B[Chat]
+    B --> C[Backend Go]
+    C --> D[API OpenAI]
+    D --> C
+    C --> B
+    C --> E[Langfuse]
+    E --> F[Logs OTLP]
+    B --> G[Requisitos gerados]
+    G --> H[Questionário]
+    H --> I[Análise em Python]
+    F --> I
 ```
 
-2. Preencha no `.env`:
+O diagrama representa o fluxo lógico da pesquisa, não a topologia física de implantação.
 
-| Provedor | Variáveis |
+## Delineamento experimental
+
+Os mesmos 20 participantes avaliaram três versões de requisitos, sem identificação da técnica empregada. Foram analisadas oito dimensões de qualidade e prontidão para implementação, além de categorias de requirement smells percebidos. A análise utilizou estatística descritiva, Friedman, Wilcoxon pareado com ajuste de Bonferroni e correlação de Spearman.
+
+## Materiais suplementares
+
+| Diretório | Conteúdo |
 |---|---|
-| ChatGPT / OpenAI | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
-| Gemini | `GEMINI_API_KEY`, `GEMINI_BASE_URL`, `GEMINI_MODEL` |
-| Claude / Claude Code | `ANTHROPIC_API_KEY` (ou `CLAUDE_CODE_OAUTH_TOKEN`), `ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL` |
-| Langfuse | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` |
-
-3. Rode o backend (serve a UI em `http://localhost:8080`):
-
-```powershell
-cd backend
-go run .
-```
-
-## API
-
-- `GET /api/health` — status e provedores configurados
-- `GET /api/providers` — lista de provedores e modelos padrão
-- `POST /api/chat` — envia mensagens
-
-```json
-{
-  "provider": "openai",
-  "model": "gpt-4o-mini",
-  "sessionId": "bench-1",
-  "messages": [{ "role": "user", "content": "Olá" }]
-}
-```
-
-`provider` aceita: `openai`, `gemini`, `anthropic`.
-
-Cada chamada cria um **trace** + **generation** no Langfuse (quando as chaves estão preenchidas), prontos para comparar latência, tokens e qualidade entre modelos.
+| [artigo](artigo/) | Artigo TCC e Apresentação. |
+| [codigo-fonte](codigo-go-chat/) | Codigo da aplicação utilizada para coletar logs. |
+| [dados](dados/) | Respostas anonimizadas. |
+| [logs](logs/) | Três registros originais selecionados. |
+| [prompts](prompts/) | Instruções completas das três condições. |
+| [questionario](questionario/) | Destino da cópia do instrumento aplicado. |
+| [requisitos](requisitos/) | Saídas originais registradas no Langfuse. |

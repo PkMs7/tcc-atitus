@@ -1,0 +1,38 @@
+A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.
+Exemplo
+Contexto: sistema de streaming.
+Requisito:
+RF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.
+Critério de aceitação:
+Dado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.
+
+Prompt Few Shot: A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.
+Exemplo 1
+Contexto: sistema de streaming.
+Requisito:
+RF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.
+Critério de aceitação:
+Dado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.
+Exemplo 2
+Contexto: sistema de streaming.
+Requisito:
+RNF01 – O sistema deve processar uma solicitação de pesquisa em até 2 segundos em condições normais de operação.
+Critério de aceitação:
+Uma pesquisa válida deve apresentar seus resultados em até 2 segundos nas condições estabelecidas para o sistema.
+Tarefa
+Utilizando os exemplos apenas como referência de estrutura, nível de especificidade e forma de descrição, gere os requisitos para a funcionalidade apresentada no contexto.
+Apresente:
+Requisitos funcionais;
+Requisitos não funcionais;
+Critérios de aceitação.
+Inclua obrigatoriamente requisitos relacionados a:
+pesquisa por título ou palavra-chave;
+filtro por gênero;
+filtro por ano de lançamento;
+personalização baseada no histórico de visualização;
+personalização baseada nas preferências de gênero;
+personalização baseada em avaliações anteriores;
+tempo de resposta;
+requisições simultâneas.
+Utilize identificadores únicos para cada requisito.
+Não copie os exemplos literalmente. Utilize-os apenas como referência para o padrão esperado.

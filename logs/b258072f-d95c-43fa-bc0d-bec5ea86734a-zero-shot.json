@@ -1,0 +1,162 @@
+[
+    {
+        "resource": {
+            "attributes": [
+                {
+                    "key": "service.name",
+                    "value": {
+                        "stringValue": "go-chat-connect-models-ai"
+                    }
+                }
+            ]
+        },
+        "scopeSpans": [
+            {
+                "scope": {
+                    "name": "go-chat-connect-models-ai"
+                },
+                "spans": [
+                    {
+                        "traceId": {
+                            "type": "Buffer",
+                            "data": [
+                                137,
+                                130,
+                                116,
+                                160,
+                                191,
+                                151,
+                                43,
+                                249,
+                                170,
+                                127,
+                                150,
+                                136,
+                                163,
+                                134,
+                                62,
+                                230
+                            ]
+                        },
+                        "spanId": {
+                            "type": "Buffer",
+                            "data": [
+                                250,
+                                81,
+                                201,
+                                67,
+                                151,
+                                224,
+                                191,
+                                95
+                            ]
+                        },
+                        "name": "openai generation (gpt-6-luna)",
+                        "kind": 1,
+                        "startTimeUnixNano": "1790430868327439120",
+                        "endTimeUnixNano": "1790430885412789183",
+                        "attributes": [
+                            {
+                                "key": "langfuse.observation.type",
+                                "value": {
+                                    "stringValue": "generation"
+                                }
+                            },
+                            {
+                                "key": "langfuse.trace.name",
+                                "value": {
+                                    "stringValue": "chat-metricas-tcc"
+                                }
+                            },
+                            {
+                                "key": "langfuse.session.id",
+                                "value": {
+                                    "stringValue": "70bb8691-14a5-44f8-afa7-e8cb51b44c29"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.model.name",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.system",
+                                "value": {
+                                    "stringValue": "openai"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.request.model",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.response.model",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.input_tokens",
+                                "value": {
+                                    "intValue": "34"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.output_tokens",
+                                "value": {
+                                    "intValue": "1697"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.total_tokens",
+                                "value": {
+                                    "intValue": "1731"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.input",
+                                "value": {
+                                    "stringValue": "[{\"role\":\"user\",\"content\":\"Gere os requisitos de software necessários para implementar uma feature de  pesquisa de séries e filmes e que leve em consideração o perfil do usuário.\"}]"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.output",
+                                "value": {
+                                    "stringValue": "\"# Requisitos de software — Pesquisa personalizada de filmes e séries\\n\\n## 1. Objetivo\\n\\nPermitir que o usuário pesquise filmes e séries e receba resultados relevantes tanto para a consulta informada quanto para seu perfil, respeitando suas preferências, restrições etárias e serviços disponíveis.\\n\\n## 2. Premissas\\n\\n- O sistema possui um catálogo de filmes e séries com metadados, como título, gênero, elenco, classificação indicativa e disponibilidade.\\n- O perfil pode conter preferências declaradas pelo usuário e, quando permitido, dados de uso, como avaliações e histórico de visualização.\\n- O usuário pode ter acesso a mais de um perfil, por exemplo, em uma conta familiar.\\n- A personalização complementa a busca: não deve impedir o usuário de encontrar títulos que não correspondam ao seu perfil.\\n\\n## 3. Requisitos funcionais\\n\\n### Busca\\n\\n**RF-01 — Campo de pesquisa**  \\nO sistema deve disponibilizar um campo para buscar filmes e séries por título.\\n\\n**RF-02 — Busca por metadados**  \\nO sistema deve permitir a busca por atributos do catálogo, incluindo, quando disponíveis: gênero, pessoa do elenco ou da equipe, ano de lançamento, idioma e palavras-chave.\\n\\n**RF-03 — Tolerância a variações**  \\nO sistema deve considerar diferenças entre maiúsculas e minúsculas, acentuação e erros simples de digitação.\\n\\n**RF-04 — Sugestões durante a digitação**  \\nO sistema deve apresentar sugestões de títulos ou termos relacionados enquanto o usuário digita, sem impedir que ele envie a consulta completa.\\n\\n**RF-05 — Resultados sem correspondência**  \\nSe não houver resultados exatos, o sistema deve informar isso e, quando possível, apresentar resultados aproximados ou sugerir alterações na consulta.\\n\\n### Personalização e perfil\\n\\n**RF-06 — Uso do perfil selecionado**  \\nO sistema deve usar o perfil ativo para personalizar a ordem dos resultados. A personalização pode considerar preferências declaradas, gêneros favoritos, avaliações e histórico de visualização, conforme os dados disponíveis e as permissões concedidas.\\n\\n**RF-07 — Prioridade da consulta**  \\nO sistema deve considerar primeiro a correspondência com a consulta e usar as preferências do perfil como fator adicional de ordenação. A personalização não deve ocultar completamente resultados relevantes para a consulta.\\n\\n**RF-08 — Respeito a restrições etárias**  \\nO sistema deve respeitar a classificação etária definida para o perfil. Em perfis infantis ou restritos, títulos incompatíveis não devem ser exibidos, conforme as regras de controle parental do produto.\\n\\n**RF-09 — Preferências de disponibilidade**  \\nQuando houver dados sobre os serviços acessíveis ao usuário, o sistema deve permitir priorizar ou filtrar títulos disponíveis nesses serviços.\\n\\n**RF-10 — Explicação da personalização**  \\nQuando a ordenação for personalizada, o sistema deve indicar de forma simples o motivo da recomendação, por exemplo: “porque você gosta de ficção científica”.\\n\\n**RF-11 — Controle da personalização**  \\nO sistema deve permitir que o usuário desative ou ajuste a personalização. A busca deve continuar funcionando sem esses dados.\\n\\n**RF-12 — Separação entre perfis**  \\nO sistema deve aplicar somente os dados do perfil ativo e não deve usar o histórico de outro perfil da mesma conta para personalizar os resultados.\\n\\n### Resultados e filtros\\n\\n**RF-13 — Exibição de resultados**  \\nCada resultado deve apresentar, conforme os dados disponíveis, título, imagem, tipo (filme ou série), ano, gêneros, classificação indicativa e disponibilidade.\\n\\n**RF-14 — Filtros**  \\nO sistema deve permitir filtrar os resultados por critérios disponíveis no catálogo, como tipo, gênero, ano, idioma, classificação indicativa e serviço de streaming.\\n\\n**RF-15 — Ordenação**  \\nO sistema deve permitir ordenar os resultados por relevância e, quando aplicável, por outros critérios, como ano de lançamento ou avaliação.\\n\\n**RF-16 — Paginação ou carregamento incremental**  \\nO sistema deve permitir acessar mais resultados sem exigir uma nova consulta.\\n\\n**RF-17 — Detalhes do título**  \\nAo selecionar um resultado, o usuário deve poder acessar a página de detalhes do título ou iniciar a reprodução, quando disponível e autorizado.\\n\\n## 4. Requisitos não funcionais\\n\\n**RNF-01 — Desempenho**  \\nA busca deve apresentar resultados em até 2 segundos no percentil 95, para consultas comuns, sob condições normais de operação.\\n\\n**RNF-02 — Segurança e privacidade**  \\nOs dados usados na personalização devem ser tratados de acordo com as políticas de privacidade e os requisitos legais aplicáveis. O acesso deve ser restrito ao perfil e à conta autorizados.\\n\\n**RNF-03 — Transparência e controle**  \\nO produto deve informar quais categorias de dados podem ser usadas para personalização e oferecer uma forma acessível de revisar ou desativar esse uso.\\n\\n**RNF-04 — Acessibilidade**  \\nO campo de busca, sugestões, filtros e resultados devem ser operáveis por teclado e compatíveis com tecnologias assistivas.\\n\\n**RNF-05 — Disponibilidade**  \\nSe o componente de personalização estiver indisponível, a busca deve continuar funcionando com ordenação padrão, sem bloquear a consulta.\\n\\n**RNF-06 — Consistência do catálogo**  \\nOs resultados e informações de disponibilidade devem refletir os dados mais recentes disponíveis no catálogo.\\n\\n## 5. Critérios de aceitação\\n\\n1. **Busca simples:** ao pesquisar um título existente, o sistema apresenta o título correspondente entre os resultados.\\n2. **Busca aproximada:** uma consulta com acento omitido ou erro simples de digitação ainda pode retornar o título correto.\\n3. **Personalização:** para a mesma consulta, dois perfis com preferências diferentes podem receber uma ordem diferente, sem que resultados relevantes sejam indevidamente ocultados.\\n4. **Perfil infantil:** um perfil com restrição etária não recebe títulos bloqueados pelas regras de controle parental.\\n5. **Desativação:** ao desativar a personalização, o sistema não usa preferências ou histórico para ordenar os resultados.\\n6. **Isolamento de perfis:** uma ação realizada em um perfil não altera a personalização de outro perfil da conta.\\n7. **Falha de personalização:** se os dados de perfil não puderem ser carregados, a pesquisa ainda retorna resultados pela relevância da consulta.\\n\\n## 6. Dados mínimos necessários\\n\\n- Catálogo: título, tipo, sinopse, gêneros, elenco e equipe, ano, idioma, classificação etária e disponibilidade.\\n- Perfil: identificador do perfil, restrições etárias e preferências configuradas.\\n- Dados de personalização, se autorizados: avaliações, títulos salvos, curtidas ou histórico de visualização.\\n\\nA ausência de dados de perfil deve resultar em uma busca padrão, sem erro nem redução artificial da cobertura dos resultados.\""
+                                }
+                            },
+                            {
+                                "key": "gen_ai.prompt",
+                                "value": {
+                                    "stringValue": "[{\"role\":\"user\",\"content\":\"Gere os requisitos de software necessários para implementar uma feature de  pesquisa de séries e filmes e que leve em consideração o perfil do usuário.\"}]"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.completion",
+                                "value": {
+                                    "stringValue": "\"# Requisitos de software — Pesquisa personalizada de filmes e séries\\n\\n## 1. Objetivo\\n\\nPermitir que o usuário pesquise filmes e séries e receba resultados relevantes tanto para a consulta informada quanto para seu perfil, respeitando suas preferências, restrições etárias e serviços disponíveis.\\n\\n## 2. Premissas\\n\\n- O sistema possui um catálogo de filmes e séries com metadados, como título, gênero, elenco, classificação indicativa e disponibilidade.\\n- O perfil pode conter preferências declaradas pelo usuário e, quando permitido, dados de uso, como avaliações e histórico de visualização.\\n- O usuário pode ter acesso a mais de um perfil, por exemplo, em uma conta familiar.\\n- A personalização complementa a busca: não deve impedir o usuário de encontrar títulos que não correspondam ao seu perfil.\\n\\n## 3. Requisitos funcionais\\n\\n### Busca\\n\\n**RF-01 — Campo de pesquisa**  \\nO sistema deve disponibilizar um campo para buscar filmes e séries por título.\\n\\n**RF-02 — Busca por metadados**  \\nO sistema deve permitir a busca por atributos do catálogo, incluindo, quando disponíveis: gênero, pessoa do elenco ou da equipe, ano de lançamento, idioma e palavras-chave.\\n\\n**RF-03 — Tolerância a variações**  \\nO sistema deve considerar diferenças entre maiúsculas e minúsculas, acentuação e erros simples de digitação.\\n\\n**RF-04 — Sugestões durante a digitação**  \\nO sistema deve apresentar sugestões de títulos ou termos relacionados enquanto o usuário digita, sem impedir que ele envie a consulta completa.\\n\\n**RF-05 — Resultados sem correspondência**  \\nSe não houver resultados exatos, o sistema deve informar isso e, quando possível, apresentar resultados aproximados ou sugerir alterações na consulta.\\n\\n### Personalização e perfil\\n\\n**RF-06 — Uso do perfil selecionado**  \\nO sistema deve usar o perfil ativo para personalizar a ordem dos resultados. A personalização pode considerar preferências declaradas, gêneros favoritos, avaliações e histórico de visualização, conforme os dados disponíveis e as permissões concedidas.\\n\\n**RF-07 — Prioridade da consulta**  \\nO sistema deve considerar primeiro a correspondência com a consulta e usar as preferências do perfil como fator adicional de ordenação. A personalização não deve ocultar completamente resultados relevantes para a consulta.\\n\\n**RF-08 — Respeito a restrições etárias**  \\nO sistema deve respeitar a classificação etária definida para o perfil. Em perfis infantis ou restritos, títulos incompatíveis não devem ser exibidos, conforme as regras de controle parental do produto.\\n\\n**RF-09 — Preferências de disponibilidade**  \\nQuando houver dados sobre os serviços acessíveis ao usuário, o sistema deve permitir priorizar ou filtrar títulos disponíveis nesses serviços.\\n\\n**RF-10 — Explicação da personalização**  \\nQuando a ordenação for personalizada, o sistema deve indicar de forma simples o motivo da recomendação, por exemplo: “porque você gosta de ficção científica”.\\n\\n**RF-11 — Controle da personalização**  \\nO sistema deve permitir que o usuário desative ou ajuste a personalização. A busca deve continuar funcionando sem esses dados.\\n\\n**RF-12 — Separação entre perfis**  \\nO sistema deve aplicar somente os dados do perfil ativo e não deve usar o histórico de outro perfil da mesma conta para personalizar os resultados.\\n\\n### Resultados e filtros\\n\\n**RF-13 — Exibição de resultados**  \\nCada resultado deve apresentar, conforme os dados disponíveis, título, imagem, tipo (filme ou série), ano, gêneros, classificação indicativa e disponibilidade.\\n\\n**RF-14 — Filtros**  \\nO sistema deve permitir filtrar os resultados por critérios disponíveis no catálogo, como tipo, gênero, ano, idioma, classificação indicativa e serviço de streaming.\\n\\n**RF-15 — Ordenação**  \\nO sistema deve permitir ordenar os resultados por relevância e, quando aplicável, por outros critérios, como ano de lançamento ou avaliação.\\n\\n**RF-16 — Paginação ou carregamento incremental**  \\nO sistema deve permitir acessar mais resultados sem exigir uma nova consulta.\\n\\n**RF-17 — Detalhes do título**  \\nAo selecionar um resultado, o usuário deve poder acessar a página de detalhes do título ou iniciar a reprodução, quando disponível e autorizado.\\n\\n## 4. Requisitos não funcionais\\n\\n**RNF-01 — Desempenho**  \\nA busca deve apresentar resultados em até 2 segundos no percentil 95, para consultas comuns, sob condições normais de operação.\\n\\n**RNF-02 — Segurança e privacidade**  \\nOs dados usados na personalização devem ser tratados de acordo com as políticas de privacidade e os requisitos legais aplicáveis. O acesso deve ser restrito ao perfil e à conta autorizados.\\n\\n**RNF-03 — Transparência e controle**  \\nO produto deve informar quais categorias de dados podem ser usadas para personalização e oferecer uma forma acessível de revisar ou desativar esse uso.\\n\\n**RNF-04 — Acessibilidade**  \\nO campo de busca, sugestões, filtros e resultados devem ser operáveis por teclado e compatíveis com tecnologias assistivas.\\n\\n**RNF-05 — Disponibilidade**  \\nSe o componente de personalização estiver indisponível, a busca deve continuar funcionando com ordenação padrão, sem bloquear a consulta.\\n\\n**RNF-06 — Consistência do catálogo**  \\nOs resultados e informações de disponibilidade devem refletir os dados mais recentes disponíveis no catálogo.\\n\\n## 5. Critérios de aceitação\\n\\n1. **Busca simples:** ao pesquisar um título existente, o sistema apresenta o título correspondente entre os resultados.\\n2. **Busca aproximada:** uma consulta com acento omitido ou erro simples de digitação ainda pode retornar o título correto.\\n3. **Personalização:** para a mesma consulta, dois perfis com preferências diferentes podem receber uma ordem diferente, sem que resultados relevantes sejam indevidamente ocultados.\\n4. **Perfil infantil:** um perfil com restrição etária não recebe títulos bloqueados pelas regras de controle parental.\\n5. **Desativação:** ao desativar a personalização, o sistema não usa preferências ou histórico para ordenar os resultados.\\n6. **Isolamento de perfis:** uma ação realizada em um perfil não altera a personalização de outro perfil da conta.\\n7. **Falha de personalização:** se os dados de perfil não puderem ser carregados, a pesquisa ainda retorna resultados pela relevância da consulta.\\n\\n## 6. Dados mínimos necessários\\n\\n- Catálogo: título, tipo, sinopse, gêneros, elenco e equipe, ano, idioma, classificação etária e disponibilidade.\\n- Perfil: identificador do perfil, restrições etárias e preferências configuradas.\\n- Dados de personalização, se autorizados: avaliações, títulos salvos, curtidas ou histórico de visualização.\\n\\nA ausência de dados de perfil deve resultar em uma busca padrão, sem erro nem redução artificial da cobertura dos resultados.\""
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.metadata.provider",
+                                "value": {
+                                    "stringValue": "openai"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.metadata.latency_ms",
+                                "value": {
+                                    "intValue": "17085"
+                                }
+                            }
+                        ],
+                        "status": {}
+                    }
+                ]
+            }
+        ]
+    }
+]

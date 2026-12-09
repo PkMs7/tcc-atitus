@@ -1,0 +1,162 @@
+[
+    {
+        "resource": {
+            "attributes": [
+                {
+                    "key": "service.name",
+                    "value": {
+                        "stringValue": "go-chat-connect-models-ai"
+                    }
+                }
+            ]
+        },
+        "scopeSpans": [
+            {
+                "scope": {
+                    "name": "go-chat-connect-models-ai"
+                },
+                "spans": [
+                    {
+                        "traceId": {
+                            "type": "Buffer",
+                            "data": [
+                                90,
+                                177,
+                                195,
+                                25,
+                                158,
+                                221,
+                                136,
+                                141,
+                                243,
+                                122,
+                                201,
+                                68,
+                                151,
+                                124,
+                                91,
+                                200
+                            ]
+                        },
+                        "spanId": {
+                            "type": "Buffer",
+                            "data": [
+                                178,
+                                115,
+                                142,
+                                86,
+                                101,
+                                84,
+                                75,
+                                32
+                            ]
+                        },
+                        "name": "openai generation (gpt-6-luna)",
+                        "kind": 1,
+                        "startTimeUnixNano": "1790431063242848594",
+                        "endTimeUnixNano": "1790431069811434792",
+                        "attributes": [
+                            {
+                                "key": "langfuse.observation.type",
+                                "value": {
+                                    "stringValue": "generation"
+                                }
+                            },
+                            {
+                                "key": "langfuse.trace.name",
+                                "value": {
+                                    "stringValue": "chat-metricas-tcc"
+                                }
+                            },
+                            {
+                                "key": "langfuse.session.id",
+                                "value": {
+                                    "stringValue": "10e71a77-8559-4638-90d1-9063991ff49d"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.model.name",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.system",
+                                "value": {
+                                    "stringValue": "openai"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.request.model",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.response.model",
+                                "value": {
+                                    "stringValue": "gpt-6-luna"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.input_tokens",
+                                "value": {
+                                    "intValue": "387"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.output_tokens",
+                                "value": {
+                                    "intValue": "821"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.usage.total_tokens",
+                                "value": {
+                                    "intValue": "1208"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.input",
+                                "value": {
+                                    "stringValue": "[{\"role\":\"user\",\"content\":\"A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.\\nExemplo\\nContexto: sistema de streaming.\\nRequisito:\\nRF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.\\nCritério de aceitação:\\nDado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.\\n\\nPrompt Few Shot: A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.\\nExemplo 1\\nContexto: sistema de streaming.\\nRequisito:\\nRF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.\\nCritério de aceitação:\\nDado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.\\nExemplo 2\\nContexto: sistema de streaming.\\nRequisito:\\nRNF01 – O sistema deve processar uma solicitação de pesquisa em até 2 segundos em condições normais de operação.\\nCritério de aceitação:\\nUma pesquisa válida deve apresentar seus resultados em até 2 segundos nas condições estabelecidas para o sistema.\\nTarefa\\nUtilizando os exemplos apenas como referência de estrutura, nível de especificidade e forma de descrição, gere os requisitos para a funcionalidade apresentada no contexto.\\nApresente:\\nRequisitos funcionais;\\nRequisitos não funcionais;\\nCritérios de aceitação.\\nInclua obrigatoriamente requisitos relacionados a:\\npesquisa por título ou palavra-chave;\\nfiltro por gênero;\\nfiltro por ano de lançamento;\\npersonalização baseada no histórico de visualização;\\npersonalização baseada nas preferências de gênero;\\npersonalização baseada em avaliações anteriores;\\ntempo de resposta;\\nrequisições simultâneas.\\nUtilize identificadores únicos para cada requisito.\\nNão copie os exemplos literalmente. Utilize-os apenas como referência para o padrão esperado.\"}]"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.output",
+                                "value": {
+                                    "stringValue": "\"## Requisitos funcionais\\n\\n**RF01 – Pesquisa por título ou palavra-chave**  \\nO sistema deve permitir que o usuário pesquise filmes e séries informando um título ou uma palavra-chave relacionada ao conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário informe um título ou uma palavra-chave, quando realizar a pesquisa, o sistema deve apresentar os conteúdos correspondentes ou informar que nenhum resultado foi encontrado.\\n\\n**RF02 – Filtro por gênero**  \\nO sistema deve permitir que o usuário filtre os conteúdos por um ou mais gêneros disponíveis.\\n\\n**Critério de aceitação:**  \\nDado que o usuário selecione um gênero, quando aplicar o filtro, o sistema deve exibir somente conteúdos classificados nesse gênero.\\n\\n**RF03 – Filtro por ano de lançamento**  \\nO sistema deve permitir que o usuário filtre os conteúdos por ano de lançamento ou por intervalo de anos.\\n\\n**Critério de aceitação:**  \\nDado que o usuário informe um ano ou intervalo válido, quando aplicar o filtro, o sistema deve exibir somente conteúdos lançados no período selecionado.\\n\\n**RF04 – Personalização pelo histórico de visualização**  \\nO sistema deve utilizar o histórico de visualização do usuário para recomendar conteúdos relacionados aos que ele assistiu.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha conteúdos registrados no histórico, quando acessar as recomendações, o sistema deve apresentar conteúdos relacionados a pelo menos um item desse histórico, quando houver opções disponíveis.\\n\\n**RF05 – Personalização pelas preferências de gênero**  \\nO sistema deve utilizar as preferências de gênero informadas pelo usuário para personalizar as recomendações de conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha selecionado um ou mais gêneros como preferidos, quando consultar as recomendações, o sistema deve priorizar conteúdos desses gêneros, se houver opções disponíveis.\\n\\n**RF06 – Personalização por avaliações anteriores**  \\nO sistema deve utilizar as avaliações anteriores do usuário para ajustar as recomendações de conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha avaliado conteúdos, quando consultar as recomendações, o sistema deve considerar as avaliações e priorizar conteúdos semelhantes aos que receberam avaliações positivas, se houver opções disponíveis.\\n\\n## Requisitos não funcionais\\n\\n**RNF01 – Tempo de resposta**  \\nO sistema deve apresentar os resultados de uma pesquisa ou a lista de recomendações em até 3 segundos para, no mínimo, 95% das solicitações em condições normais de operação.\\n\\n**Critério de aceitação:**  \\nEm um teste com solicitações válidas de pesquisa e consulta de recomendações, ao menos 95% das respostas devem ser entregues em até 3 segundos, considerando as condições normais de operação.\\n\\n**RNF02 – Atendimento a requisições simultâneas**  \\nO sistema deve atender a pelo menos 500 requisições simultâneas de pesquisa ou consulta de recomendações sem interromper o serviço.\\n\\n**Critério de aceitação:**  \\nDurante um teste com 500 requisições simultâneas, o sistema deve concluir as solicitações sem falhas e atender ao tempo de resposta definido em RNF01 para, no mínimo, 95% delas.\""
+                                }
+                            },
+                            {
+                                "key": "gen_ai.prompt",
+                                "value": {
+                                    "stringValue": "[{\"role\":\"user\",\"content\":\"A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.\\nExemplo\\nContexto: sistema de streaming.\\nRequisito:\\nRF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.\\nCritério de aceitação:\\nDado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.\\n\\nPrompt Few Shot: A seguir são apresentados exemplos de requisitos que representam o formato e o nível de detalhamento esperado.\\nExemplo 1\\nContexto: sistema de streaming.\\nRequisito:\\nRF01 – O sistema deve permitir que o usuário pesquise filmes informando o título ou uma palavra-chave.\\nCritério de aceitação:\\nDado que o usuário informe uma palavra-chave válida, o sistema deve apresentar os filmes relacionados à pesquisa.\\nExemplo 2\\nContexto: sistema de streaming.\\nRequisito:\\nRNF01 – O sistema deve processar uma solicitação de pesquisa em até 2 segundos em condições normais de operação.\\nCritério de aceitação:\\nUma pesquisa válida deve apresentar seus resultados em até 2 segundos nas condições estabelecidas para o sistema.\\nTarefa\\nUtilizando os exemplos apenas como referência de estrutura, nível de especificidade e forma de descrição, gere os requisitos para a funcionalidade apresentada no contexto.\\nApresente:\\nRequisitos funcionais;\\nRequisitos não funcionais;\\nCritérios de aceitação.\\nInclua obrigatoriamente requisitos relacionados a:\\npesquisa por título ou palavra-chave;\\nfiltro por gênero;\\nfiltro por ano de lançamento;\\npersonalização baseada no histórico de visualização;\\npersonalização baseada nas preferências de gênero;\\npersonalização baseada em avaliações anteriores;\\ntempo de resposta;\\nrequisições simultâneas.\\nUtilize identificadores únicos para cada requisito.\\nNão copie os exemplos literalmente. Utilize-os apenas como referência para o padrão esperado.\"}]"
+                                }
+                            },
+                            {
+                                "key": "gen_ai.completion",
+                                "value": {
+                                    "stringValue": "\"## Requisitos funcionais\\n\\n**RF01 – Pesquisa por título ou palavra-chave**  \\nO sistema deve permitir que o usuário pesquise filmes e séries informando um título ou uma palavra-chave relacionada ao conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário informe um título ou uma palavra-chave, quando realizar a pesquisa, o sistema deve apresentar os conteúdos correspondentes ou informar que nenhum resultado foi encontrado.\\n\\n**RF02 – Filtro por gênero**  \\nO sistema deve permitir que o usuário filtre os conteúdos por um ou mais gêneros disponíveis.\\n\\n**Critério de aceitação:**  \\nDado que o usuário selecione um gênero, quando aplicar o filtro, o sistema deve exibir somente conteúdos classificados nesse gênero.\\n\\n**RF03 – Filtro por ano de lançamento**  \\nO sistema deve permitir que o usuário filtre os conteúdos por ano de lançamento ou por intervalo de anos.\\n\\n**Critério de aceitação:**  \\nDado que o usuário informe um ano ou intervalo válido, quando aplicar o filtro, o sistema deve exibir somente conteúdos lançados no período selecionado.\\n\\n**RF04 – Personalização pelo histórico de visualização**  \\nO sistema deve utilizar o histórico de visualização do usuário para recomendar conteúdos relacionados aos que ele assistiu.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha conteúdos registrados no histórico, quando acessar as recomendações, o sistema deve apresentar conteúdos relacionados a pelo menos um item desse histórico, quando houver opções disponíveis.\\n\\n**RF05 – Personalização pelas preferências de gênero**  \\nO sistema deve utilizar as preferências de gênero informadas pelo usuário para personalizar as recomendações de conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha selecionado um ou mais gêneros como preferidos, quando consultar as recomendações, o sistema deve priorizar conteúdos desses gêneros, se houver opções disponíveis.\\n\\n**RF06 – Personalização por avaliações anteriores**  \\nO sistema deve utilizar as avaliações anteriores do usuário para ajustar as recomendações de conteúdo.\\n\\n**Critério de aceitação:**  \\nDado que o usuário tenha avaliado conteúdos, quando consultar as recomendações, o sistema deve considerar as avaliações e priorizar conteúdos semelhantes aos que receberam avaliações positivas, se houver opções disponíveis.\\n\\n## Requisitos não funcionais\\n\\n**RNF01 – Tempo de resposta**  \\nO sistema deve apresentar os resultados de uma pesquisa ou a lista de recomendações em até 3 segundos para, no mínimo, 95% das solicitações em condições normais de operação.\\n\\n**Critério de aceitação:**  \\nEm um teste com solicitações válidas de pesquisa e consulta de recomendações, ao menos 95% das respostas devem ser entregues em até 3 segundos, considerando as condições normais de operação.\\n\\n**RNF02 – Atendimento a requisições simultâneas**  \\nO sistema deve atender a pelo menos 500 requisições simultâneas de pesquisa ou consulta de recomendações sem interromper o serviço.\\n\\n**Critério de aceitação:**  \\nDurante um teste com 500 requisições simultâneas, o sistema deve concluir as solicitações sem falhas e atender ao tempo de resposta definido em RNF01 para, no mínimo, 95% delas.\""
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.metadata.provider",
+                                "value": {
+                                    "stringValue": "openai"
+                                }
+                            },
+                            {
+                                "key": "langfuse.observation.metadata.latency_ms",
+                                "value": {
+                                    "intValue": "6568"
+                                }
+                            }
+                        ],
+                        "status": {}
+                    }
+                ]
+            }
+        ]
+    }
+]
