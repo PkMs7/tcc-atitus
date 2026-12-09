@@ -2,6 +2,9 @@ version: "3.9"
 
 services:
   backend:
+    networks:
+      - default
+      - langfuse-network
     build:
       context: ./backend
     container_name: go-chat-backend
@@ -16,6 +19,9 @@ services:
     restart: unless-stopped
 
   frontend:
+    networks:
+      - default
+      - langfuse-network
     build:
       context: ./frontend
     container_name: go-chat-frontend
@@ -24,3 +30,8 @@ services:
     ports:
       - "3001:80"
     restart: unless-stopped
+
+networks:
+  langfuse-network:
+    external: true
+    name: langfuse_default

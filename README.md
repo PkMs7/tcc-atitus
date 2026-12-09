@@ -21,7 +21,7 @@ Copy-Item .env.example .env
 | ChatGPT / OpenAI | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
 | Gemini | `GEMINI_API_KEY`, `GEMINI_BASE_URL`, `GEMINI_MODEL` |
 | Claude / Claude Code | `ANTHROPIC_API_KEY` (ou `CLAUDE_CODE_OAUTH_TOKEN`), `ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL` |
-| Langfuse | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` |
+| Langfuse | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` |
 
 3. Rode o backend (serve a UI em `http://localhost:8080`):
 

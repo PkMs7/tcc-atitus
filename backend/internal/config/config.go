@@ -32,11 +32,13 @@ type AnthropicConfig struct {
 }
 
 type LangfuseConfig struct {
-	Enabled   bool
-	PublicKey string
-	SecretKey string
-	Host      string
-	TraceName string
+	Enabled      bool
+	PublicKey    string
+	SecretKey    string
+	Host         string
+	OTLPEndpoint string
+	TraceName    string
+	Debug        string
 }
 
 func Load() Config {
@@ -69,8 +71,10 @@ func Load() Config {
 			Enabled:   envBool("LANGFUSE_ENABLED", true),
 			PublicKey: env("LANGFUSE_PUBLIC_KEY", ""),
 			SecretKey: env("LANGFUSE_SECRET_KEY", ""),
-			Host:      strings.TrimRight(env("LANGFUSE_HOST", "https://cloud.langfuse.com"), "/"),
+			Host:      strings.TrimRight(env("LANGFUSE_BASE_URL", "http://localhost:3000"), "/"),
+			OTLPEndpoint: strings.TrimRight(env("LANGFUSE_OTEL_ENDPOINT", "http://localhost:3000"), "/"),
 			TraceName: env("LANGFUSE_TRACE_NAME", "chat-benchmark"),
+			Debug:     env("LANGFUSE_DEBUG", "false"),
 		},
 	}
 }

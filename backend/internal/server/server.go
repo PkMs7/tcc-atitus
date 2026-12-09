@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"strings"
@@ -27,6 +28,10 @@ func New(cfg config.Config) *Server {
 		gemini:    providers.NewGemini(cfg.Gemini),
 		anthropic: providers.NewAnthropic(cfg.Anthropic),
 	}
+}
+
+func (s *Server) Shutdown(ctx context.Context) error {
+	return s.langfuse.Shutdown(ctx)
 }
 
 func (s *Server) Routes() http.Handler {

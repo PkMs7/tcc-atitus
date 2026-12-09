@@ -1,118 +1,195 @@
 package langfuse
 
 import (
-	"bytes"
-	"crypto/rand"
-	"encoding/hex"
+	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
-	"net/http"
+	"log"
+	"strings"
 	"time"
 
 	"github.com/patrickmarques/go-chat-connect-models-ai/internal/config"
 	"github.com/patrickmarques/go-chat-connect-models-ai/internal/providers"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
+	"go.opentelemetry.io/otel/sdk/resource"
+	"go.opentelemetry.io/otel/sdk/trace"
+	oteltrace "go.opentelemetry.io/otel/trace"
 )
 
 type Client struct {
-	cfg    config.LangfuseConfig
-	http   *http.Client
-	ready  bool
+	ready     bool
+	debug     bool
+	traceName string
+	tracer    oteltrace.Tracer
+	provider  *trace.TracerProvider
+	cfg       config.LangfuseConfig
 }
 
 func New(cfg config.LangfuseConfig, ready bool) *Client {
-	return &Client{
-		cfg:   cfg,
-		http:  &http.Client{Timeout: 15 * time.Second},
-		ready: ready,
+	debug := strings.EqualFold(strings.TrimSpace(cfg.Debug), "true")
+	client := &Client{
+		ready:     ready,
+		debug:     debug,
+		traceName: cfg.TraceName,
+		cfg:       cfg,
 	}
+	
+	if !ready {
+		if debug {
+			log.Println("[Langfuse] Disabled")
+		}
+		return client
+	}
+
+	if debug {
+		log.Println("[Langfuse] Enabled")
+		endpoint := cfg.OTLPEndpoint
+		if endpoint == "" {
+			endpoint = cfg.Host + "/api/public/otel/v1/traces"
+		}
+		log.Printf("[Langfuse] Endpoint: %s\n", endpoint)
+	}
+
+	endpoint := cfg.OTLPEndpoint
+	if endpoint == "" {
+		endpoint = cfg.Host + "/api/public/otel/v1/traces"
+	}
+	auth := base64.StdEncoding.EncodeToString([]byte(cfg.PublicKey + ":" + cfg.SecretKey))
+	
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	
+	exporter, err := otlptracehttp.New(ctx,
+		otlptracehttp.WithEndpointURL(endpoint),
+		otlptracehttp.WithHeaders(map[string]string{
+			"Authorization":                "Basic " + auth,
+			"x-langfuse-ingestion-version": "4",
+		}),
+		otlptracehttp.WithCompression(otlptracehttp.NoCompression),
+	)
+	if err != nil {
+		if debug {
+			log.Printf("[Langfuse] Error configuring OTLP exporter: %v\n", err)
+		}
+		return client
+	}
+	client.provider = trace.NewTracerProvider(
+		trace.WithBatcher(exporter,
+			trace.WithBatchTimeout(500*time.Millisecond),
+			trace.WithMaxExportBatchSize(10),
+		),
+		trace.WithResource(resource.NewWithAttributes("",
+			attribute.String("service.name", "go-chat-connect-models-ai"),
+			attribute.String("service.version", "1.0.0"),
+		)),
+	)
+	client.tracer = client.provider.Tracer("go-chat-connect-models-ai")
+	return client
 }
 
-func (c *Client) Enabled() bool { return c.ready }
+func (c *Client) Enabled() bool { return c.ready && c.tracer != nil }
 
 func (c *Client) TraceChat(provider, sessionID string, req providers.ChatRequest, result providers.ChatResult) string {
-	if !c.ready {
+	if !c.Enabled() {
 		return ""
 	}
-	traceID := newID()
-	genID := newID()
-	now := time.Now().UTC().Format(time.RFC3339Nano)
-	start := result.Started.UTC().Format(time.RFC3339Nano)
-	end := result.Ended.UTC().Format(time.RFC3339Nano)
-
-	batch := map[string]any{
-		"batch": []map[string]any{
-			{
-				"id":        newID(),
-				"type":      "trace-create",
-				"timestamp": now,
-				"body": map[string]any{
-					"id":        traceID,
-					"name":      c.cfg.TraceName,
-					"sessionId": sessionID,
-					"input":     req.Messages,
-					"output":    result.Content,
-					"metadata": map[string]any{
-						"provider": provider,
-						"model":    result.Model,
-					},
-				},
-			},
-			{
-				"id":        newID(),
-				"type":      "generation-create",
-				"timestamp": now,
-				"body": map[string]any{
-					"id":        genID,
-					"traceId":   traceID,
-					"name":      provider + "-generation",
-					"model":     result.Model,
-					"input":     req.Messages,
-					"output":    result.Content,
-					"startTime": start,
-					"endTime":   end,
-					"usage": map[string]any{
-						"input":  result.Usage.PromptTokens,
-						"output": result.Usage.CompletionTokens,
-						"total":  result.Usage.TotalTokens,
-					},
-					"metadata": map[string]any{
-						"provider":   provider,
-						"latencyMs":  result.Ended.Sub(result.Started).Milliseconds(),
-						"sessionId":  sessionID,
-					},
-				},
-			},
-		},
+	start := result.Started
+	if start.IsZero() {
+		start = time.Now()
+	}
+	end := result.Ended
+	if end.IsZero() {
+		end = time.Now()
 	}
 
-	raw, err := json.Marshal(batch)
-	if err != nil {
-		fmt.Println("langfuse: marshal:", err)
-		return traceID
+	if c.debug {
+		log.Printf("[Langfuse] Creating generation\n")
+		log.Printf("[Langfuse] Provider: %s\n", provider)
+		log.Printf("[Langfuse] Model: %s\n", result.Model)
+		log.Printf("[Langfuse] Input tokens: %d\n", result.Usage.PromptTokens)
+		log.Printf("[Langfuse] Output tokens: %d\n", result.Usage.CompletionTokens)
+		log.Printf("[Langfuse] Total tokens: %d\n", result.Usage.TotalTokens)
+		log.Printf("[Langfuse] Latency: %v\n", end.Sub(start))
 	}
-	httpReq, err := http.NewRequest(http.MethodPost, c.cfg.Host+"/api/public/ingestion", bytes.NewReader(raw))
-	if err != nil {
-		fmt.Println("langfuse: request:", err)
-		return traceID
+
+	_, span := c.tracer.Start(context.Background(), c.spanName(provider, result.Model), oteltrace.WithTimestamp(start))
+	latencyMs := end.Sub(start).Milliseconds()
+	usageDetails := map[string]int{
+		"input_tokens":  result.Usage.PromptTokens,
+		"output_tokens": result.Usage.CompletionTokens,
+		"total_tokens":  result.Usage.TotalTokens,
 	}
-	httpReq.Header.Set("Content-Type", "application/json")
-	httpReq.SetBasicAuth(c.cfg.PublicKey, c.cfg.SecretKey)
-	resp, err := c.http.Do(httpReq)
-	if err != nil {
-		fmt.Println("langfuse: send:", err)
-		return traceID
+	span.SetAttributes(
+		attribute.String("langfuse.observation.type", "generation"),
+		attribute.String("langfuse.trace.name", c.traceName),
+		attribute.String("langfuse.session.id", sessionID),
+		attribute.String("langfuse.observation.model.name", result.Model),
+		attribute.String("gen_ai.system", provider),
+		attribute.String("gen_ai.operation.name", "chat"),
+		attribute.String("gen_ai.request.model", result.Model),
+		attribute.String("gen_ai.response.model", result.Model),
+		attribute.String("gen_ai.response.id", fmt.Sprintf("%s-%d", provider, start.Unix())),
+		attribute.String("gen_ai.response.finish_reasons", "[\"stop\"]"),
+		attribute.Int("gen_ai.usage.input_tokens", result.Usage.PromptTokens),
+		attribute.Int("gen_ai.usage.output_tokens", result.Usage.CompletionTokens),
+		attribute.Int("gen_ai.usage.total_tokens", result.Usage.TotalTokens),
+		attribute.String("langfuse.observation.input", jsonValue(req.Messages)),
+		attribute.String("langfuse.observation.output", jsonValue(result.Content)),
+		attribute.String("langfuse.observation.usage_details", jsonValue(usageDetails)),
+		attribute.String("gen_ai.prompt", jsonValue(req.Messages)),
+		attribute.String("gen_ai.completion", jsonValue(result.Content)),
+		attribute.String("langfuse.observation.metadata.provider", provider),
+		attribute.String("langfuse.observation.metadata.latency_ms", fmt.Sprintf("%d", latencyMs)),
+	)
+	span.End(oteltrace.WithTimestamp(end))
+	
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	c.provider.ForceFlush(ctx)
+	
+	traceID := span.SpanContext().TraceID().String()
+	if c.debug {
+		log.Printf("[Langfuse] Trace ID: %s\n", traceID)
+		log.Printf("[Langfuse] Sending OTLP span\n")
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		fmt.Println("langfuse: status", resp.StatusCode)
-	}
+	
 	return traceID
 }
 
-func newID() string {
-	b := make([]byte, 16)
-	if _, err := rand.Read(b); err != nil {
-		return fmt.Sprintf("%d", time.Now().UnixNano())
+func (c *Client) Shutdown(ctx context.Context) error {
+	if c.provider == nil {
+		return nil
 	}
-	return hex.EncodeToString(b)
+	if c.debug {
+		log.Println("[Langfuse] Shutting down")
+	}
+	if err := c.provider.ForceFlush(ctx); err != nil && c.debug {
+		log.Printf("[Langfuse] Error flushing spans: %v\n", err)
+	}
+	err := c.provider.Shutdown(ctx)
+	if c.debug {
+		if err != nil {
+			log.Printf("[Langfuse] Error shutting down provider: %v\n", err)
+		} else {
+			log.Println("[Langfuse] Shutdown complete")
+		}
+	}
+	return err
+}
+
+func (c *Client) spanName(provider, model string) string {
+	if strings.TrimSpace(model) == "" {
+		return provider + " generation"
+	}
+	return fmt.Sprintf("%s generation (%s)", provider, model)
+}
+
+func jsonValue(value any) string {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return "null"
+	}
+	return string(raw)
 }
